@@ -81,23 +81,18 @@ Dort **Herunterladen** anklicken, danach Home Assistant **neu starten**.
 
 Wähle **einen** der drei Wege. Weg A ist der einfachste.
 
-### Weg A: Über HACS mit einem Klick (empfohlen)
+### Weg A: Über den Installationslink (empfohlen)
 
-1. Auf diesen Knopf klicken. Er öffnet dein Home Assistant direkt an der richtigen Stelle in HACS:
+1. [Smart Notify in Home Assistant öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=maler-tom&repository=smart-notify&category=integration). Der Link öffnet Smart Notify im Marketplace (ab Home Assistant 2026.11) oder in HACS (bei älteren Versionen mit installiertem HACS).
+2. Smart Notify herunterladen und die Installation bestätigen. Falls Home Assistant einen Neustart anfordert, starte es neu. Nach der Installation über HACS ist ein Neustart nötig.
+3. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **Smart Notify** suchen und die Einrichtung starten.
 
-   [![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maler-tom&repository=smart-notify&category=integration)
+### Weg B: Über die Suche installieren
 
-2. **Herunterladen** anklicken und bestätigen.
-3. Home Assistant **neu starten** (Einstellungen → System → oben rechts ⏻ → Neu starten).
-4. Weiter mit der [Einrichtung](#-einrichtung-schritt-für-schritt).
-
-### Weg B: Über HACS von Hand
-
-1. In Home Assistant **HACS** öffnen.
-2. Oben rechts **⋮** → **Benutzerdefinierte Repositories**.
-3. Bei Repository `https://github.com/maler-tom/smart-notify` eintragen, als Typ **Integration** wählen, **Hinzufügen**.
-4. In HACS nach **Smart Notify** suchen, öffnen, **Herunterladen**.
-5. Home Assistant **neu starten**.
+1. Ab Home Assistant 2026.11 **Einstellungen → Marketplace** öffnen. Bei älteren Versionen mit installiertem HACS **HACS** in der Seitenleiste öffnen.
+2. Nach **Smart Notify** suchen, den Eintrag öffnen und die Integration herunterladen. Ein benutzerdefiniertes Repository ist nicht nötig: Smart Notify steht im Standardkatalog.
+3. Nach der Installation über HACS Home Assistant neu starten. Beim Marketplace nur neu starten, wenn Home Assistant dazu auffordert.
+4. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **Smart Notify** suchen und die Einrichtung starten.
 
 ### Weg C: Ohne HACS mit der ZIP-Datei
 
