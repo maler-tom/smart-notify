@@ -17,17 +17,19 @@ Alles wird in der Oberfläche eingerichtet. Kein YAML, keine Skripte, keine Auto
 
 ## 🚀 Import in dein Home Assistant
 
-**Schritt 1: Herunterladen** (öffnet HACS in deinem Home Assistant)
+**Schritt 1: Herunterladen**
 
-[![Smart Notify in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maler-tom&repository=smart-notify&category=integration)
+[Smart Notify in Home Assistant öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=maler-tom&repository=smart-notify&category=integration)
 
-Dort **Herunterladen** anklicken, danach Home Assistant **neu starten**.
+Der Link öffnet Smart Notify ab **Home Assistant 2026.11** im **Marketplace**. In **Home Assistant 2026.3 bis 2026.10** öffnet er **HACS**, wenn HACS installiert ist.
+
+Dort **Herunterladen** anklicken und bestätigen. Nach der Installation über HACS Home Assistant **neu starten**. Beim Marketplace ist ein Neustart nur nötig, wenn Home Assistant dazu auffordert.
 
 **Schritt 2: Einrichten** (öffnet die Einrichtung von Smart Notify)
 
 [![Smart Notify zu Home Assistant hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=smart_notify)
 
-> Beim ersten Klick fragt *My Home Assistant* einmal nach der Adresse deines Home Assistant (z. B. `http://homeassistant.local:8123`). Kein HACS? Dann [ZIP-Datei herunterladen](https://github.com/maler-tom/smart-notify/releases/latest/download/smart_notify.zip) und [Weg C](#weg-c-ohne-hacs-mit-der-zip-datei) folgen.
+> Beim ersten Klick fragt *My Home Assistant* einmal nach der Adresse deines Home Assistant (z. B. `http://homeassistant.local:8123`). Nutzt du Home Assistant 2026.3 bis 2026.10 ohne HACS? Dann [ZIP-Datei herunterladen](https://github.com/maler-tom/smart-notify/releases/latest/download/smart_notify.zip) und [Weg C](#weg-c-ohne-hacs-mit-der-zip-datei) folgen.
 
 ---
 
