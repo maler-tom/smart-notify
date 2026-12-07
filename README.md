@@ -1,6 +1,6 @@
 # 🏠 Smart Notify
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![HACS](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Validate](https://github.com/maler-tom/smart-notify/actions/workflows/validate.yml/badge.svg)](https://github.com/maler-tom/smart-notify/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/maler-tom/smart-notify)](https://github.com/maler-tom/smart-notify/releases)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green.svg)](LICENSE)
