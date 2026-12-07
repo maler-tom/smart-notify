@@ -184,8 +184,10 @@ class SmartNotifyCoordinator:
                 at_home = [p for p in recipients if self.is_home(p)]
                 if not at_home:
                     continue
-                await self._async_send(item.get(CONF_TITLE), item[CONF_MESSAGE], at_home)
-                delivered.append(item)
+                if await self._async_send(
+                    item.get(CONF_TITLE), item[CONF_MESSAGE], at_home
+                ):
+                    delivered.append(item)
             await self.queue.async_remove(delivered)
 
     # ------------------------------------------------------------------
@@ -401,7 +403,9 @@ class SmartNotifyCoordinator:
 
     async def _async_send(
         self, title: str | None, message: str, persons: list[str]
-    ) -> None:
+    ) -> bool:
+        """Return whether at least one notification service accepted the call."""
+        sent = False
         for person in persons:
             for service in self.persons.get(person, []):
                 domain, _, name = service.partition(".")
@@ -412,7 +416,9 @@ class SmartNotifyCoordinator:
                     data["title"] = title
                 try:
                     await self.hass.services.async_call(domain, name, data, blocking=True)
+                    sent = True
                 except Exception:  # noqa: BLE001 - ein Weg darf die anderen nicht blockieren
                     _LOGGER.exception(
                         "Zustellung an %s über %s fehlgeschlagen", person, service
                     )
+        return sent

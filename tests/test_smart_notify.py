@@ -676,3 +676,44 @@ async def test_deliver_queue_never_sends_twice(hass: HomeAssistant) -> None:
     await asyncio.gather(coordinator.async_deliver_queue(), coordinator.async_deliver_queue())
     assert [call.data["message"] for call in tom] == ["Hallo"]
     assert coordinator.queue.items == []
+
+
+async def test_failed_arrival_delivery_stays_queued_for_next_arrival(
+    hass: HomeAssistant,
+) -> None:
+    """Ein vorübergehender Sendefehler darf die Nachricht nicht löschen."""
+    hass.states.async_set(TOM, "not_home")
+    hass.states.async_set(SUSI, "not_home")
+    hass.states.async_set("sensor.waschmaschine", "running")
+    attempts = []
+
+    async def fail(call):
+        attempts.append(call.data["message"])
+        raise RuntimeError("Benachrichtigungsdienst vorübergehend nicht verfügbar")
+
+    hass.services.async_register("notify", "mobile_app_thomas_kurz", fail)
+    entry = await _setup(hass, [WASHER])
+    coordinator = entry.runtime_data
+
+    hass.states.async_set("sensor.waschmaschine", "finished")
+    await hass.async_block_till_done()
+    assert len(coordinator.queue.items) == 1
+
+    hass.states.async_set(TOM, "home")
+    await hass.async_block_till_done()
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=11))
+    await hass.async_block_till_done()
+
+    assert attempts == ["Waschmaschine ist fertig"]
+    assert len(coordinator.queue.items) == 1
+
+    tom = async_mock_service(hass, "notify", "mobile_app_thomas_kurz")
+    hass.states.async_set(TOM, "not_home")
+    await hass.async_block_till_done()
+    hass.states.async_set(TOM, "home")
+    await hass.async_block_till_done()
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=22))
+    await hass.async_block_till_done()
+
+    assert [call.data["message"] for call in tom] == ["Waschmaschine ist fertig"]
+    assert coordinator.queue.items == []
